@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071326">
+<title>AP Sites | Premium Website Design</title>
+<meta name="description" content="AP Sites creates modern, responsive websites for coaching institutes, businesses and personal brands.">
+
+<style>
+:root {
+  --bg:#071326;
+  --panel:#0d1d35;
+  --blue:#168cff;
+  --cyan:#43d5ff;
+  --white:#f5f9ff;
+  --muted:#a8b8ce;
+  --border:rgba(255,255,255,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{
+ position:sticky;top:0;z-index:20;
+ background:rgba(7,19,38,.94);
+ backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:76px;display:flex;
+ justify-content:space-between;align-items:center;
+ gap:15px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:45px;height:45px;border-radius:14px;
+ display:grid;place-items:center;
+ font-size:19px;font-weight:900;
+ background:linear-gradient(135deg,#0878ff,#42d9ff);
+ color:#041326;
+ box-shadow:0 0 25px #168cff55;
+}
+.brand-name{font-size:21px;font-weight:800}
+.brand-name span{color:var(--cyan)}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:var(--cyan)}
+.menu-btn{
+ display:none;background:none;color:white;
+ border:1px solid var(--border);
+ padding:8px 12px;border-radius:8px;font-size:20px;
+}
+.btn{
+ display:inline-block;padding:13px 21px;
+ border-radius:10px;font-weight:700;
+ background:linear-gradient(110deg,#0878ff,#24bfff);
+ color:white;border:0;cursor:pointer;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-outline{
+ background:transparent;border:1px solid #268fff;color:#fff;
+}
+.hero{
+ padding:95px 0 85px;
+ background:
+ radial-gradient(ellipse at 75% 20%,#0878ff26,transparent 45%),
+ radial-gradient(ellipse at 15% 90%,#00d5ff13,transparent 40%);
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.15fr .85fr;
+ align-items:center;gap:50px;
+}
+.tag{
+ display:inline-block;padding:7px 13px;
+ border:1px solid #168cff66;border-radius:30px;
+ color:var(--cyan);font-size:12px;
+ background:#168cff12;margin-bottom:20px;
+}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.12;margin-bottom:20px}
+.gradient{
+ background:linear-gradient(90deg,#168cff,#56e1ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:16px;max-width:560px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{
+ min-height:330px;border:1px solid var(--border);
+ background:linear-gradient(145deg,#122b4d,#09172b);
+ border-radius:25px;padding:25px;
+ box-shadow:0 25px 70px #0005;
+ position:relative;overflow:hidden;
+}
+.visual-glow{
+ position:absolute;width:220px;height:220px;
+ background:#168cff55;filter:blur(80px);
+ right:-50px;top:-60px;
+}
+.screen{
+ position:relative;background:#081426;
+ border:1px solid #ffffff20;border-radius:13px;
+ padding:15px;box-shadow:0 15px 40px #0006;
+}
+.screen-top{display:flex;gap:5px;margin-bottom:18px}
+.dot{width:7px;height:7px;background:#47708e;border-radius:50%}
+.screen-title{font-size:22px;font-weight:800;margin-bottom:7px}
+.screen-text{font-size:11px;color:var(--muted)}
+.screen-line{height:7px;background:#1a3555;border-radius:5px;margin-top:10px;width:75%}
+.screen-line.short{width:45%}
+.screen-card{
+ display:inline-block;margin-top:18px;padding:9px 13px;
+ background:#147fe9;border-radius:7px;font-size:11px;font-weight:bold;
+}
+.screen-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.screen-box{height:58px;background:#102846;border:1px solid #ffffff10;border-radius:8px}
+section{padding:78px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:clamp(27px,4vw,38px);margin-bottom:9px}
+.section-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ padding:24px;border-radius:17px;
+ transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:#168cff88}
+.icon{
+ width:46px;height:46px;display:grid;place-items:center;
+ background:#168cff20;border-radius:12px;
+ font-size:22px;margin-bottom:16px;
+}
+.card h3{font-size:18px;margin-bottom:9px}
+.card p{color:var(--muted);font-size:14px}
+.portfolio-card{
+ min-height:190px;display:flex;flex-direction:column;
+ justify-content:space-between;
+ background:linear-gradient(145deg,#12365b,#0b1b31);
+}
+.preview-label{font-size:11px;color:var(--cyan);letter-spacing:1px}
+.portfolio-card h3{font-size:23px}
+.portfolio-card p{font-size:13px}
+.portfolio-note{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+.pricing{background:#09182c}
+.price-card{position:relative}
+.price-card.featured{
+ border:1px solid #168cff;
+ background:linear-gradient(145deg,#102e52,#0d1d35);
+ box-shadow:0 15px 45px #0878ff20;
+}
+.popular{
+ position:absolute;right:15px;top:15px;
+ background:#168cff;color:white;font-size:10px;
+ padding:5px 9px;border-radius:20px;
+}
+.price{font-size:32px;font-weight:900;margin:12px 0}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.features{list-style:none;margin:20px 0}
+.features li{color:#d2dfef;font-size:13px;margin:10px 0}
+.features li:before{content:"✓";color:#42d5ff;margin-right:9px;font-weight:bold}
+.price-card .btn{width:100%;text-align:center}
+.note{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}
+.order-section{
+ background:radial-gradient(ellipse at 50% 0%,#0878ff18,transparent 55%);
+}
+.order-box{
+ max-width:700px;margin:auto;background:var(--panel);
+ border:1px solid var(--border);padding:30px;border-radius:20px;
+}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;color:#d8e6f7}
+input,select,textarea{
+ width:100%;padding:13px 14px;border-radius:9px;
+ border:1px solid #ffffff1a;background:#08172b;
+ color:white;font:inherit;font-size:14px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:105px;resize:vertical}
+select option{background:#0d1d35}
+form button{grid-column:1/-1;font-size:15px}
+.contact{
+ background:#0a192d;border-top:1px solid var(--border);
+}
+.contact-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+}
+.contact p{color:var(--muted);margin:12px 0 20px}
+.contact-details{display:grid;gap:12px}
+.contact-item{
+ background:#10233d;border:1px solid var(--border);
+ padding:15px;border-radius:10px;font-size:14px;
+}
+footer{border-top:1px solid var(--border);padding:25px 0;color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.whatsapp-float{
+ position:fixed;right:18px;bottom:18px;z-index:30;
+ width:55px;height:55px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#20c86b;color:white;font-size:25px;
+ box-shadow:0 5px 25px #0006;
+}
+@media(max-width:760px){
+ nav{
+  display:none;position:absolute;top:76px;left:0;right:0;
+  background:#09182c;padding:20px;flex-direction:column;
+  border-bottom:1px solid var(--border);
+ }
+ nav.show{display:flex}
+ .menu-btn{display:block}
+ .nav-cta{display:none}
+ .hero{padding:65px 0}
+ .hero-grid,.contact-grid{grid-template-columns:1fr}
+ .hero-visual{min-height:280px}
+ .grid{grid-template-columns:1fr}
+ section{padding:60px 0}
+ form{grid-template-columns:1fr}
+ .field.full,form button{grid-column:1}
+ .order-box{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="brand">
+   <div class="logo">AP</div>
+   <div class="brand-name">AP <span>Sites</span></div>
+  </a>
+
+  <nav id="navigation">
+   <a href="#home" onclick="closeMenu()">Home</a>
+   <a href="#services" onclick="closeMenu()">Services</a>
+   <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+   <a href="#pricing" onclick="closeMenu()">Pricing</a>
+   <a href="#order" onclick="closeMenu()">Order</a>
+  </nav>
+
+  <a class="btn nav-cta" href="#order">Get Website</a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <span class="tag">✦ MODERN WEBSITE DESIGN STUDIO</span>
+   <h1>Build Your Brand.<br><span class="gradient">Grow Online.</span></h1>
+   <p>
+    We design modern, professional and mobile-friendly websites
+    for coaching institutes, businesses and personal brands.
+   </p>
+   <div class="hero-actions">
+    <a href="#order" class="btn">Start Your Project →</a>
+    <a href="#portfolio" class="btn btn-outline">Explore Designs</a>
+   </div>
+  </div>
+
+  <div class="hero-visual">
+   <div class="visual-glow"></div>
+   <div class="screen">
+    <div class="screen-top">
+     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="screen-title">Your Business.</div>
+    <div class="screen-title gradient">Your Website.</div>
+    <div class="screen-text">A professional online presence starts here.</div>
+    <div class="screen-line"></div>
+    <div class="screen-line short"></div>
+    <div class="screen-card">Explore More →</div>
+    <div class="screen-bottom">
+     <div class="screen-box"></div>
+     <div class="screen-box"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="container">
+  <div class="section-head">
+   <h2>What We <span class="gradient">Create</span></h2>
+   <p>Digital solutions to help your brand stand out.</p>
+  </div>
+  <div class="grid">
+   <div class="card">
+    <div class="icon">🎓</div>
+    <h3>Coaching Websites</h3>
+    <p>Professional websites for schools, tuition centres and coaching institutes.</p>
+   </div>
+   <div class="card">
+    <div class="icon">🏢</div>
+    <h3>Business Websites</h3>
+    <p>Present your business, services and contact details professionally.</p>
+   </div>
+   <div class="card">
+    <div class="icon">✨</div>
+    <h3>Personal Websites</h3>
+    <p>Build your personal brand with a clean and modern online portfolio.</p>
+   </div>
+   <div class="card">
+    <div class="icon">📱</div>
+    <h3>Mobile-Friendly Design</h3>
+    <p>Responsive layouts designed to work across phones, tablets and computers.</p>
+   </div>
+   <div class="card">
+    <div class="icon">📝</div>
+    <h3>Contact Forms</h3>
+    <p>Let visitors send enquiries and project requests through your website.</p>
+   </div>
+   <div class="card">
+    <div class="icon">⚡</div>
+    <h3>Website Updates</h3>
+    <p>Improve the appearance and content of an existing website.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="portfolio">
+ <div class="container">
+  <div class="section-head">
+   <h2>Design <span class="gradient">Concepts</span></h2>
+   <p>Some website styles we can create for your project.</p>
+  </div>
+  <div class="grid">
+   <div class="card portfolio-card">
+    <span class="preview-label">EDUCATION WEBSITE</span>
+    <h3>Academy Portal</h3>
+    <p>Admissions, courses, facilities and contact information.</p>
+   </div>
+   <div class="card portfolio-card">
+    <span class="preview-label">BUSINESS WEBSITE</span>
+    <h3>Business Hub</h3>
+    <p>Services, business information and customer enquiries.</p>
+   </div>
+   <div class="card portfolio-card">
+    <span class="preview-label">PERSONAL WEBSITE</span>
+    <h3>Creative Portfolio</h3>
+    <p>Personal introduction, projects and professional profile.</p>
+   </div>
+  </div>
+  <p class="portfolio-note">These are sample concepts, not completed client projects.</p>
+ </div>
+</section>
+
+<section class="pricing" id="pricing">
+ <div class="container">
+  <div class="section-head">
+   <h2>Simple <span class="gradient">Pricing</span></h2>
+   <p>Choose a package for your website project.</p>
+  </div>
+
+  <div class="grid">
+   <div class="card price-card">
+    <h3>Starter</h3>
+    <p>For a simple online presence.</p>
+    <div class="price">Rs. 1,999 <small>onwards</small></div>
+    <ul class="features">
+     <li>Basic single-page website</li>
+     <li>Mobile-friendly layout</li>
+     <li>Contact information</li>
+     <li>Basic design</li>
+    </ul>
+    <a class="btn btn-outline" href="#order" onclick="choosePackage('Starter - Rs. 1,999')">Choose Starter</a>
+   </div>
+
+   <div class="card price-card">
+    <h3>Standard</h3>
+    <p>For growing businesses.</p>
+    <div class="price">Rs. 3,999 <small>onwards</small></div>
+    <ul class="features">
+     <li>Multi-section website</li>
+     <li>Responsive design</li>
+     <li>Services and about sections</li>
+     <li>Contact and enquiry section</li>
+    </ul>
+    <a class="btn btn-outline" href="#order" onclick="choosePackage('Standard - Rs. 3,999')">Choose Standard</a>
+   </div>
+
+   <div class="card price-card featured">
+    <span class="popular">POPULAR</span>
+    <h3>Professional</h3>
+    <p>For a premium online presence.</p>
+    <div class="price">Rs. 5,999 <small>onwards</small></div>
+    <ul class="features">
+     <li>Custom multi-section design</li>
+     <li>Premium responsive layout</li>
+     <li>Custom enquiry form</li>
+     <li>WhatsApp integration</li>
+     <li>Basic SEO setup</li>
+     <li>Testing and launch assistance</li>
+    </ul>
+    <a class="btn" href="#order" onclick="choosePackage('Professional - Rs. 5,999')">Choose Professional</a>
+   </div>
+  </div>
+  <p class="note">
+   Prices are starting prices. Final cost depends on project requirements.
+   Domain, hosting and third-party services may cost extra.
+  </p>
+ </div>
+</section>
+
+<section class="order-section" id="order">
+ <div class="container">
+  <div class="section-head">
+   <h2>Start Your <span class="gradient">Project</span></h2>
+   <p>Tell us what kind of website you need.</p>
+  </div>
+
+  <div class="order-box">
+   <form id="orderForm">
+    <div class="field">
+     <label for="name">Your Name *</label>
+     <input id="name" required placeholder="Enter your name">
+    </div>
+    <div class="field">
+     <label for="phone">Your Phone Number *</label>
+     <input id="phone" required type="tel" placeholder="Your contact number">
+    </div>
+    <div class="field full">
+     <label for="business">Business / Institute Name *</label>
+     <input id="business" required placeholder="Enter business name">
+    </div>
+    <div class="field">
+     <label for="type">Website Type</label>
+     <select id="type">
+      <option>Coaching / Education</option>
+      <option>Business Website</option>
+      <option>Personal Portfolio</option>
+      <option>Other</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="package">Select Package</label>
+     <select id="package">
+      <option>Starter - Rs. 1,999</option>
+      <option>Standard - Rs. 3,999</option>
+      <option selected>Professional - Rs. 5,999</option>
+      <option>Custom Package</option>
+     </select>
+    </div>
+    <div class="field full">
+     <label for="requirements">Project Requirements</label>
+     <textarea id="requirements" placeholder="Describe the website you want..."></textarea>
+    </div>
+    <button type="submit" class="btn">Send Order on WhatsApp →</button>
+   </form>
+   <p class="note">Your details will be placed into a WhatsApp message for you to review and send.</p>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container contact-grid">
+  <div>
+   <span class="tag">LET'S WORK TOGETHER</span>
+   <h2>Have a project in mind?</h2>
+   <p>Contact AP Sites to discuss your website requirements.</p>
+   <a class="btn" href="https://wa.me/9779701901997" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+  <div class="contact-details">
+   <div class="contact-item">📱 WhatsApp: +977 9701901997</div>
+   <div class="contact-item">🌐 Service: Website Design</div>
+   <div class="contact-item">📍 Nepal</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div>© <span id="year"></span> AP Sites. All rights reserved.</div>
+  <div>Designed with care by AP Sites.</div>
+ </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/9779701901997"
+ target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+
+<script>
+const WHATSAPP_NUMBER = "9779701901997";
+
+function toggleMenu(){
+ document.getElementById("navigation").classList.toggle("show");
+}
+function closeMenu(){
+ document.getElementById("navigation").classList.remove("show");
+}
+function choosePackage(value){
+ document.getElementById("package").value=value;
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const business=document.getElementById("business").value.trim();
+ const type=document.getElementById("type").value;
+ const pack=document.getElementById("package").value;
+ const requirements=document.getElementById("requirements").value.trim();
+
+ const message =
+ `Hello AP Sites! I want to order a website.
+
+Name: ${name}
+Phone: ${phone}
+Business / Institute: ${business}
+Website Type: ${type}
+Package: ${pack}
+
+Requirements:
+${requirements || "Not specified"}
+
+Please contact me with further details.`;
+
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
